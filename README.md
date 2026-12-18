@@ -6,29 +6,23 @@ Describe your trip in plain English—five specialist agents (**Flights**, **Hot
 
 ---
 
-## Live Demo
-
-- **Live Here:** [TravelMind-AI](https://travel-mind-ai-nu.vercel.app/)
-
----
-
 ## How It Works (System Flow)
 
 ```mermaid
 flowchart TD
-    A["👤 User Prompt<br/>'Plan a 5-day trip to Tokyo on a $2,000 budget'"] --> B["🛡️ Input Guardrail<br/>Validates travel intent & caps duration to 7 days"]
-    
+    A["👤 User Prompt<br/>'Plan a 5-day trip to Punjab on a PKR 200,000 budget'"] --> B["🛡️ Input Guardrail<br/>Validates travel intent & caps duration to 7 days"]
+
     B --> C["🧭 Supervisor Agent<br/>Extracts destination & routes tasks to specialists"]
-    
+
     C --> D1["✈️ Flight Agent<br/>AviationStack + Tavily search"]
     C --> D2["🏨 Hotel Agent<br/>Tavily stays & neighborhoods"]
     C --> D3["☀️ Weather Agent<br/>OpenWeather MCP live forecast"]
     C --> D4["💰 Budget Agent<br/>Itemized expense calculations"]
-    
+
     D1 & D2 & D3 & D4 --> E["📝 Itinerary Synthesizer<br/>Builds Day-by-Day schedule (Day 1..N)"]
-    
+
     E --> F{"🙋 Human-in-the-Loop Review<br/>Review Day Tabs, Costs & Insights"}
-    
+
     F -->|"🔄 Request Changes (Feedback)"| E
     F -->|"✅ Approved"| G["🎉 Final Approved Plan<br/>Export to PDF & Markdown"]
 ```
@@ -128,6 +122,7 @@ python app.py
 ```
 
 Verify backend health:
+
 ```bash
 curl http://127.0.0.1:8000/health
 ```
@@ -180,3 +175,6 @@ For advanced technical details, explore the dedicated documentation guides:
 
 ---
 
+# Auther
+
+## Raza Hussain
